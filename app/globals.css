@@ -1,0 +1,405 @@
+@import 'tailwindcss';
+
+/* Dark mode is class-driven: the no-flash script in app/layout.tsx (and
+   ThemeToggle afterwards) puts `dark` on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Theme tokens, values exactly as in DESIGN.md section 3 (measured on the
+   reference site; AA contrast computed there). `inline` so every utility
+   resolves the variable at the element, which is what lets `.dark`
+   re-point them. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-line-card: var(--line-card);
+  --color-fg: var(--fg);
+  --color-text: var(--text);
+  --color-text-hero: var(--text-hero);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-inverse: var(--inverse);
+  --color-inverse-fg: var(--inverse-fg);
+  --color-tile: var(--tile);
+  --color-tile-border: var(--tile-border);
+  --color-tile-icon: var(--tile-icon);
+  --color-dock: var(--dock);
+  --color-dock-toggle: var(--dock-toggle);
+  --color-dock-icon: var(--dock-icon);
+  --color-dock-active: var(--dock-active);
+  --color-node: var(--node);
+  --color-node-icon: var(--node-icon);
+  --color-cta-panel: var(--cta-panel);
+
+  --font-display: var(--font-eb-garamond), ui-serif, Georgia, serif;
+  --font-sans: var(--font-alata), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-source-code-pro), ui-monospace, monospace;
+
+  /* Radius system (DESIGN.md section 5). Pills use rounded-full. */
+  --radius-control: 8px;
+  --radius-card: 10px;
+  --radius-inset: 14px;
+}
+
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #fafafa;
+  --line: rgb(0 0 0 / 0.1);
+  --line-strong: rgb(0 0 0 / 0.2);
+  --line-card: rgb(0 0 0 / 0.1);
+  --fg: #000000;
+  --text: #404040;
+  --text-hero: #404040;
+  --muted: rgb(0 0 0 / 0.6);
+  --accent: #7928ca;
+  --inverse: #171717;
+  --inverse-fg: #ffffff;
+  /* The one accent word per headline, and the hero trace. Light uses three
+     reference stops (lowest sampled contrast 3.77:1 on white). */
+  --accent-gradient: linear-gradient(135deg, #ff0080, #7928ca, #0070f3);
+  --accent-stop-1: #ff0080;
+  --accent-stop-2: #7928ca;
+  --accent-stop-3: #0070f3;
+  /* The animated accent (text-gradient-aurora): the same stops mirrored, so
+     the gradient loops seamlessly as it drifts; every stop keeps 3:1. */
+  --accent-gradient-loop: linear-gradient(135deg, #ff0080, #7928ca, #0070f3, #7928ca, #ff0080);
+
+  /* Book a Call header atmosphere (DESIGN.md 11.8), from our own pixel
+     samples of the reference with its fades taken out: grey space (luma
+     143), a pale disc (185) brightening toward its rim (225 on the sides),
+     a brighter bottom rim (about 244, --moon-glow), and a wide halo. */
+  --moon-space: #8f8f8f;
+  --moon-disc: radial-gradient(circle closest-side, #b9b9b9 70%, #bbbbbb 80%, #c0c0c0 83.5%, #c7c7c7 87%, #cccccc 89.5%, #d2d2d2 93%, #dadada 97%, #e1e1e1 100%);
+  --moon-glow: radial-gradient(ellipse 40% 10% at 50% 100%, rgb(255 255 255 / 0.5), transparent);
+  --moon-halo: rgb(255 255 255 / 0.85);
+  --moon-texture: 0.35;
+
+  /* Hero atmosphere (DESIGN.md section 2), measured on the reference's
+     light theme: warm corner washes, a pink + sky glow over the horizon
+     arc. Values are color and alpha only; geometry lives in
+     components/hero/HeroAtmosphere.tsx. */
+  --wash-1: rgb(255 149 0 / 0.12);
+  --wash-1-mid: rgb(204 153 0 / 0.06);
+  --wash-2: rgb(230 153 0 / 0.1);
+  --wash-2-mid: rgb(179 89 0 / 0.04);
+  --wash-3: rgb(255 106 0 / 0.08);
+  --wash-3-mid: rgb(204 68 0 / 0.03);
+  --glow-a: #ff69b4;
+  --glow-b: #00bfff;
+  --arc-rim: #6a0dad;
+  --arc-halo: rgb(255 105 180 / 0.4);
+
+  /* Skills & Tools wall (DESIGN.md 11.4). Light: a solid grey-purple tile
+     (the reference's translucent neutral-900/70 reads #5c5b5c to #6b5772
+     over its glow) under a pink-violet glow; icon contrast 4.7:1. */
+  --tile: #625668;
+  --tile-border: rgb(64 64 64 / 0.5);
+  --tile-icon: #d4d4d4;
+  --skills-glow-a: rgb(124 58 237 / 0.26);
+  --skills-glow-b: rgb(236 72 153 / 0.2);
+
+  /* Floating mobile nav (DESIGN.md section 6), measured on the reference's
+     phone nav: inverse-colored circles. The active icon uses the other
+     theme's accent so it stays readable on the inverse fill.
+     Icon on circle: 7.1:1 (light), 4.5:1 (dark); active: 6.3:1, 7.3:1. */
+  --dock: #171717;
+  --dock-toggle: #262626;
+  --dock-icon: #a3a3a3;
+  --dock-active: #c27aff;
+
+  /* Experience timeline nodes (DESIGN.md 11.3), measured on the reference:
+     neutral-300 disc with a neutral-600 glyph on the white page, neutral-800
+     with neutral-400 on the dark one. Glyph on disc: 5.3:1 and 5.9:1. */
+  --node: #d4d4d4;
+  --node-icon: #525252;
+
+  /* Contact panel (DESIGN.md 11.5), measured on the reference's closing
+     panel: a near-white fill with two soft cyan pools (upper left, lower
+     right) fading to a pale vignette at the edges (sampled peak #c9f3fa).
+     Ours is static: no blur filter, no motion, no grain. */
+  --cta-panel: #f8f9fa;
+  --cta-glow: rgb(34 211 238 / 0.24);
+  --cta-vignette: rgb(255 255 255 / 0.6);
+
+  /* Fixed navbar height for CSS consumers (Hero's top padding, etc.). */
+  /* Floating bar: 16px top offset + 40px bar + 16px gap (Navbar SCROLL_GAP). */
+  --nav-height: 4.5rem;
+}
+
+.dark {
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --surface-2: #0a0a0a;
+  --line: rgb(255 255 255 / 0.1);
+  --line-strong: rgb(255 255 255 / 0.2);
+  --line-card: rgb(36 36 36 / 0.3); /* #242424/0.30, as on the reference */
+  --fg: #ffffff;
+  --text: #a1a1a1;
+  --text-hero: #d4d4d4;
+  --muted: rgb(255 255 255 / 0.6);
+  --accent: #c27aff;
+  --inverse: #ffffff;
+  --inverse-fg: #000000;
+  /* Dark drops #7928ca (2.80:1 on #0a0a0a): pink to sky, lowest 4.17:1.
+     stop-2 is the sRGB midpoint, so SVG gradients match the CSS one. */
+  --accent-gradient: linear-gradient(135deg, #ff0080, #38bdf8);
+  --accent-stop-1: #ff0080;
+  --accent-stop-2: color-mix(in srgb, #ff0080 50%, #38bdf8);
+  --accent-stop-3: #38bdf8;
+  --accent-gradient-loop: linear-gradient(135deg, #ff0080, #38bdf8, #ff0080);
+  /* Dark: black space, a dark grey disc (luma 14) brightening toward its
+     rim (41 on the sides, about 57 at the bottom), a faint halo. */
+  --moon-space: #000000;
+  --moon-disc: radial-gradient(circle closest-side, #0e0e0e 70%, #131313 80%, #191919 83.5%, #1e1e1e 87%, #222222 89.5%, #262626 93%, #282828 97%, #292929 100%);
+  --moon-glow: radial-gradient(ellipse 40% 10% at 50% 100%, rgb(255 255 255 / 0.07), transparent);
+  --moon-halo: rgb(255 255 255 / 0.25);
+  --moon-texture: 0.5;
+  /* Hero atmosphere, measured on the reference's dark theme: cool violet
+     corner washes, a violet + royal-blue glow; the arc rim is shared. */
+  --wash-1: rgb(61 122 245 / 0.08);
+  --wash-1-mid: rgb(94 26 230 / 0.03);
+  --wash-2: rgb(184 61 245 / 0.06);
+  --wash-2-mid: rgb(11 149 218 / 0.02);
+  --wash-3: rgb(255 51 187 / 0.05);
+  --wash-3-mid: rgb(10 10 194 / 0.02);
+  --glow-a: #6a0dad;
+  --glow-b: #4169e1;
+  /* Dark: the reference's near-black translucent tile with a thin light
+     hairline, under a purple glow. */
+  --tile: rgb(23 23 23 / 0.7);
+  --skills-glow-a: rgb(124 58 237 / 0.17);
+  --skills-glow-b: rgb(236 72 153 / 0.13);
+  --dock: #fafafa;
+  --dock-toggle: #fafafa;
+  --dock-icon: #737373;
+  --dock-active: #7928ca;
+  --node: #262626;
+  --node-icon: #a1a1a1;
+  /* Dark: a black fill with deep teal pools (sampled peak #004450). */
+  --cta-panel: #000000;
+  --cta-glow: rgb(6 182 212 / 0.38);
+  --cta-vignette: rgb(0 0 0 / 0.8);
+}
+
+@layer base {
+  /* Tailwind 4 defaults borders to currentColor; the design's default
+     1px border is the `line` token. */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    /* Text selection is off site-wide (user decision 2026-10-12, DESIGN.md
+       10.8). Copying, the context menu, and shortcuts are not blocked. */
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Still selectable: anything a visitor types into, and anything marked
+     data-selectable (the email address, which CopyEmail's failure message
+     asks visitors to select by hand). */
+  input,
+  textarea,
+  [contenteditable]:not([contenteditable='false']),
+  [data-selectable] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+
+/* Gradient accent word (DESIGN.md section 4). The bottom padding keeps
+   descenders from being clipped by background-clip: text. */
+@utility text-gradient-accent {
+  background-image: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.08em;
+}
+
+/* Get in Touch sheet (DESIGN.md 11.9; components/contact/ContactSheet.tsx).
+   The <dialog> covers the viewport and lays the sheet at the bottom; a
+   press on its empty area is a press on the backdrop. Timing measured on
+   the reference: the whole sheet fades in over 300ms while the panel slides
+   up over 500ms (cubic-bezier(0.32, 0.72, 0, 1)); closing slides it back
+   down over 450ms (the component waits, then closes). The component opens
+   the dialog with data-entering (the start state) and removes it two
+   frames later, so the transitions run in every browser. Opening focuses
+   the close button while the panel is still below the fold, and the
+   browser scrolls to reveal it: overflow: hidden keeps that scroll inside
+   the dialog (with clip it would smooth-scroll the page behind instead),
+   and the component resets the dialog's scrollTop at once, so the panel
+   still starts below (found 2026-10-16). The global reduced-motion rule
+   makes all of it instant. */
+.contact-sheet {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  touch-action: none;
+  opacity: 1;
+  transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-sheet[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.contact-sheet::backdrop {
+  background-color: rgb(0 0 0 / 0.7);
+  backdrop-filter: blur(12px);
+  opacity: 1;
+  transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-sheet [data-sheet-panel] {
+  translate: 0 0;
+  transition: translate 500ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.contact-sheet[data-entering],
+.contact-sheet[data-entering]::backdrop,
+.contact-sheet[data-closing],
+.contact-sheet[data-closing]::backdrop {
+  opacity: 0;
+}
+
+.contact-sheet[data-entering] [data-sheet-panel],
+.contact-sheet[data-closing] [data-sheet-panel] {
+  translate: 0 100%;
+}
+
+.contact-sheet[data-closing] [data-sheet-panel] {
+  transition-duration: 450ms;
+}
+
+/* The animated accent phrase on /book-a-call (DESIGN.md 11.8; user
+   decision 2026-10-16): the gradient drifts slowly through its mirrored
+   stops, as on the reference (10s, ease-in-out, alternating, 200% wide).
+   Static under reduced motion (the global rule below stops it). */
+@utility text-gradient-aurora {
+  background-image: var(--accent-gradient-loop);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.08em;
+  animation: aurora 10s ease-in-out infinite alternate;
+}
+
+@keyframes aurora {
+  0% {
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 50% 100%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  75% {
+    background-position: 50% 0%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* "More about me" photo in dark mode (DESIGN.md 11.2.1): the reference's
+   dark photo melts into its black page with no visible frame. Ours has a
+   light studio backdrop, so it is dimmed a little and every edge fades out
+   (deepest at the bottom), so the frame dissolves into the page instead of
+   reading as a bright card. */
+@utility photo-fade {
+  filter: brightness(0.78);
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 14%, #000 62%, transparent),
+    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  mask-composite: intersect;
+}
+
+/* Entrance reveals (Hero): elements marked data-reveal start hidden only
+   when the pre-paint script saw motion allowed; GSAP then reveals them.
+   Failsafe: if JS hasn't run 1.5s after the first paint (a slow network or
+   phone), they show anyway, and Hero.tsx then skips the intro. */
+html[data-motion='ok'] [data-reveal] {
+  visibility: hidden;
+  animation: reveal-failsafe 0s linear 1.5s forwards;
+}
+
+@keyframes reveal-failsafe {
+  to {
+    visibility: visible;
+  }
+}
+
+/* Hero headline, the page's LCP element: never hidden, so it paints at
+   first paint and LCP doesn't wait for JS. When motion is allowed it is
+   painted 0.3em low (HEADLINE_RISE_EM in Hero.tsx) and GSAP raises it line
+   by line. Failsafe: it settles after 1.5s if JS hasn't run by then. */
+html[data-motion='ok'] [data-hero-headline] {
+  transform: translateY(0.3em);
+  animation: hero-headline-failsafe 0s linear 1.5s forwards;
+}
+
+@keyframes hero-headline-failsafe {
+  to {
+    transform: none;
+  }
+}
+
+/* Tools marquee (About bento; DESIGN.md section 7), the only marquee on the
+   page. Each track holds two identical copies of its chips, so moving it by
+   -50% lands exactly on the second copy and the loop is seamless. Under
+   reduced motion the component drops the animation and the copy and wraps
+   the chips instead. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Set for one frame while the theme switches, so colors snap instead of
+   animating (DESIGN.md section 2, switch hygiene). */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
