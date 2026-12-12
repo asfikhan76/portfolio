@@ -28,7 +28,7 @@ Everything about this portfolio and developer in one place.
 - FSc — Cadet College Razmak (2020–2022)
 - Certified Ethical Hacker (CEH) — EC-Council
 
-## Projects (14)
+## Projects (16)
 
 | # | Project | Live link |
 |---|---|---|
@@ -46,6 +46,8 @@ Everything about this portfolio and developer in one place.
 | 12 | IoT Smart Fan & Smart Irrigation | Local |
 | 13 | Flutter SQFlite Task App | Local |
 | 14 | Data Analysis — Health & Sales | Local |
+| 15 | Malakand Medicines — pharmacy e-commerce | https://malakandmedicines.com |
+| 16 | MexiGems — natural sapphire storefront | https://mexigems.com |
 
 > GitHub buttons on project cards currently point to https://github.com/asfikhan76 — can be updated to per-repo URLs later.
 
