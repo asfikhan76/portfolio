@@ -47,7 +47,7 @@ Everything about this portfolio and developer in one place.
 | 13 | Flutter SQFlite Task App | Local |
 | 14 | Data Analysis — Health & Sales | Local |
 | 15 | Malakand Medicines — pharmacy e-commerce | https://malakandmedicines.com |
-| 16 | MexiGems — natural sapphire storefront | https://mexigems.com |
+| 16 | MexiGems — Node.js sapphire e-commerce | https://mexigems.com |
 
 > GitHub buttons on project cards currently point to https://github.com/asfikhan76 — can be updated to per-repo URLs later.
 
